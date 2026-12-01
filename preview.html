@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uk" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Місячна ніч</title>
+<meta name="description" content="Подивись на місяць з нами.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Місячна ніч">
+<meta property="og:description" content="Подивись на місяць з нами.">
+<meta property="og:url" content="https://oleksiiobabko.github.io/moon-view/preview.html">
+<meta property="og:image" content="https://oleksiiobabko.github.io/moon-view/preview.jpg">
+<meta property="og:image:secure_url" content="https://oleksiiobabko.github.io/moon-view/preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Нічний японський пейзаж із горою Фудзі та місяцем над озером">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Місячна ніч">
+<meta name="twitter:description" content="Подивись на місяць з нами.">
+<meta name="twitter:image" content="https://oleksiiobabko.github.io/moon-view/preview.jpg">
+<meta name="theme-color" content="#0c1730">
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0c1730;color:#f7eadb;font-family:system-ui,sans-serif}body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px}.cover{width:min(100%,860px);text-align:center}.cover img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 16px 60px #0006}h1{font-size:clamp(24px,5vw,38px);font-weight:500;margin:22px 0 5px}p{color:#bdc9df;margin:0 0 24px}a{display:inline-block;background:#ede1c7;color:#14233e;text-decoration:none;padding:14px 28px;border-radius:999px;font-weight:600}a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+</style>
+</head>
+<body>
+<main class="cover">
+<img src="preview.jpg" width="1200" height="630" alt="Місячна ніч біля гори Фудзі">
+<h1>Місячна ніч</h1>
+<p>Подивись на місяць з нами.</p>
+<a id="launch" href="https://t.me/scenenenebot?startapp&amp;mode=compact">Відкрити анімацію</a>
+</main>
+<script>
+// Try the Telegram deep link once per page visit. The visible button remains
+// available if the browser blocks automatic opening or the visitor returns.
+window.addEventListener('pageshow', function (event) {
+  if (event.persisted || document.visibilityState !== 'visible') return;
+  if (history.state && history.state.miniAppAttempted) return;
+  try { history.replaceState({miniAppAttempted: true}, ''); } catch (_) {}
+  setTimeout(function () {
+    if (document.visibilityState === 'visible') {
+      window.location.href = document.getElementById('launch').href;
+    }
+  }, 350);
+}, {once: true});
+</script>
+</body>
+</html>
