@@ -57,7 +57,7 @@ for(const h of heroes){h.dur=Math.abs(h.x1-h.x0)/40;h.arr=h.t0+h.dur;h.dur2=Math
 const END_T=LEAVE_T+Math.max(...heroes.map(h=>h.dur2));
 function heroX(h,t){return t<h.arr?lerp(h.x0,h.x1,clamp((t-h.t0)/h.dur)):lerp(h.x1,h.x2,clamp((t-LEAVE_T)/h.dur2))}
 function walking(h,t){return(t>=h.t0&&t<h.arr)||(t>=LEAVE_T&&t<LEAVE_T+h.dur2)}
-const dialogue=[[8,3.2,'b','Подивись з нами на місяць.'],[15.8,2.6,'a','О, зірка падає!'],[MOON_SET_T,3.5,'b','Уже світає.'],[ZENITH_T+.2,BYE_DUR,'a','До зустрічі!'],[ZENITH_T+.2,BYE_DUR,'b','До зустрічі!']];
+const dialogue=[[8,3.2,'b','Подивись на місяць з нами'],[15.8,2.6,'a','О, зірка падає!'],[MOON_SET_T,3.5,'b','Уже світає..'],[ZENITH_T+.2,BYE_DUR,'a','До зустрічі!'],[ZENITH_T+.2,BYE_DUR,'b','До зустрічі!']];
 function bubble(x,top,txt){ctx.font='11px Arial, sans-serif';ctx.textBaseline='top';let bw=Math.ceil(ctx.measureText(txt).width)+10,bh=19,bx=Math.trunc(clamp(x-bw/2,2,W-bw-2)),by=top-bh-5,tx=Math.trunc(clamp(x,bx+6,bx+bw-6));rect([33,31,51],bx,by,bw,bh);rect([250,246,236],bx+1,by+1,bw-2,bh-2);poly([250,246,236],[[tx-3,by+bh-1],[tx+3,by+bh-1],[tx,by+bh+5]]);ctx.fillStyle='rgb(30,28,44)';ctx.fillText(txt,bx+5,by+4)}
 function draw(){
  const d=ease((t-DAWN_T0)/DAWN_DUR);ctx.drawImage(images.sky,0,0);if(d>0){ctx.globalAlpha=d;ctx.drawImage(images.dawn,0,0);ctx.globalAlpha=1}
